@@ -1,0 +1,86 @@
+{{!-- Pool Edit Dialog --}}
+<form class="tension-edit-form">
+    <div class="tension-form-group">
+        <label>{{localize 'TENSION_POOL.controlPanel.poolName'}}</label>
+        <input type="text" name="name" value="{{pool.name}}" class="tension-input">
+    </div>
+
+    <div class="tension-form-row">
+        <div class="tension-form-group">
+            <label>{{localize 'TENSION_POOL.controlPanel.diceType'}}</label>
+            <select name="diceType" class="tension-select">
+                {{#each diceTypes}}
+                    <option value="{{this}}" {{#if (eq this ../pool.diceType)}}selected{{/if}}>{{this}}</option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="tension-form-group">
+            <label>{{localize 'TENSION_POOL.controlPanel.maxDice'}}</label>
+            <input type="number" name="maxDice" value="{{pool.maxDice}}" min="1" max="12" class="tension-input">
+        </div>
+    </div>
+
+    <div class="tension-form-group">
+        <label>{{localize 'TENSION_POOL.controlPanel.color'}}</label>
+        <input type="color" name="color" value="{{pool.color}}" class="tension-color-picker">
+    </div>
+
+    <div class="tension-form-group">
+        <label>
+            <input type="checkbox" name="visible" {{#if pool.visible}}checked{{/if}}>
+            {{localize 'TENSION_POOL.controlPanel.visibleToPlayers'}}
+        </label>
+    </div>
+
+    <hr class="tension-form-divider">
+    <h4 class="tension-form-section-title">{{localize 'TENSION_POOL.controlPanel.customSounds'}}</h4>
+    <p class="tension-form-hint">{{localize 'TENSION_POOL.controlPanel.customSoundsHint'}}</p>
+
+    <div class="tension-form-group">
+        <label>{{localize 'TENSION_POOL.controlPanel.addSound'}}</label>
+        <div class="tension-file-picker-row">
+            <input type="text" name="sounds.add" value="{{pool.sounds.add}}" class="tension-input" placeholder="{{localize 'TENSION_POOL.controlPanel.useDefault'}}">
+            <button type="button" class="tension-btn tension-btn-icon" data-action="file-picker" data-target="sounds.add" data-type="audio">
+                <i class="fas fa-file-audio"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="tension-form-group">
+        <label>{{localize 'TENSION_POOL.controlPanel.removeSound'}}</label>
+        <div class="tension-file-picker-row">
+            <input type="text" name="sounds.remove" value="{{pool.sounds.remove}}" class="tension-input" placeholder="{{localize 'TENSION_POOL.controlPanel.useDefault'}}">
+            <button type="button" class="tension-btn tension-btn-icon" data-action="file-picker" data-target="sounds.remove" data-type="audio">
+                <i class="fas fa-file-audio"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="tension-form-group">
+        <label>{{localize 'TENSION_POOL.controlPanel.rollSound'}}</label>
+        <div class="tension-file-picker-row">
+            <input type="text" name="sounds.roll" value="{{pool.sounds.roll}}" class="tension-input" placeholder="{{localize 'TENSION_POOL.controlPanel.useDefault'}}">
+            <button type="button" class="tension-btn tension-btn-icon" data-action="file-picker" data-target="sounds.roll" data-type="audio">
+                <i class="fas fa-file-audio"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="tension-form-group">
+        <label>{{localize 'TENSION_POOL.controlPanel.complicationSound'}}</label>
+        <div class="tension-file-picker-row">
+            <input type="text" name="sounds.complication" value="{{pool.sounds.complication}}" class="tension-input" placeholder="{{localize 'TENSION_POOL.controlPanel.useDefault'}}">
+            <button type="button" class="tension-btn tension-btn-icon" data-action="file-picker" data-target="sounds.complication" data-type="audio">
+                <i class="fas fa-file-audio"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer class="sheet-footer">
+        <button type="submit" class="tension-btn tension-btn-primary">
+            <i class="fas fa-save"></i>
+            {{localize 'TENSION_POOL.controlPanel.save'}}
+        </button>
+    </footer>
+</form>

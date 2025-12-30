@@ -1,0 +1,160 @@
+{
+    "TENSION_POOL": {
+        "title": "Tension Pool",
+
+        "defaults": {
+            "poolName": "Tension Pool"
+        },
+
+        "settings": {
+            "animationSpeed": {
+                "name": "Animation Speed",
+                "hint": "How long the dice roll animation plays (in milliseconds)"
+            },
+            "suspenseTime": {
+                "name": "Suspense Pause",
+                "hint": "How long to pause before revealing the result (in milliseconds)"
+            },
+            "soundVolume": {
+                "name": "Sound Volume",
+                "hint": "Volume level for tension pool sound effects"
+            },
+            "showChatMessages": {
+                "name": "Show Chat Messages",
+                "hint": "Post roll results to the chat log"
+            },
+            "defaultDiceType": {
+                "name": "Default Dice Type",
+                "hint": "Default dice type for new tension pools"
+            },
+            "defaultMaxDice": {
+                "name": "Default Max Dice",
+                "hint": "Default maximum dice capacity for new pools"
+            },
+            "hudPosition": {
+                "name": "HUD Position",
+                "hint": "Where to display the tension pool HUD",
+                "choices": {
+                    "bottomCenter": "Bottom Center",
+                    "bottomLeft": "Bottom Left",
+                    "bottomRight": "Bottom Right",
+                    "topCenter": "Top Center"
+                }
+            },
+            "enableSounds": {
+                "name": "Enable Sounds",
+                "hint": "Master toggle for all tension pool sound effects"
+            },
+            "complicationTarget": {
+                "name": "Complication Target",
+                "hint": "Roll this number or lower to trigger a complication"
+            },
+            "enableAddSound": {
+                "name": "Enable Add Dice Sound",
+                "hint": "Play a sound when dice are added to the pool"
+            },
+            "enableRemoveSound": {
+                "name": "Enable Remove Dice Sound",
+                "hint": "Play a sound when dice are removed from the pool"
+            },
+            "enableRollSound": {
+                "name": "Enable Roll Sound",
+                "hint": "Play a sound when dice are rolled"
+            },
+            "enableComplicationSound": {
+                "name": "Enable Complication Sound",
+                "hint": "Play a dramatic sound when a complication occurs"
+            },
+            "customAddSound": {
+                "name": "Custom Add Sound",
+                "hint": "Custom sound file to play when dice are added (leave empty for default)"
+            },
+            "customRemoveSound": {
+                "name": "Custom Remove Sound",
+                "hint": "Custom sound file to play when dice are removed (leave empty for default)"
+            },
+            "customRollSound": {
+                "name": "Custom Roll Sound",
+                "hint": "Custom sound file to play when dice are rolled (leave empty for default)"
+            },
+            "customComplicationSound": {
+                "name": "Custom Complication Sound",
+                "hint": "Custom sound file to play when a complication occurs (leave empty for default)"
+            },
+            "enableAddRemoveOverlay": {
+                "name": "Enable Add/Remove Overlay",
+                "hint": "Show visual overlay when dice are added or removed"
+            },
+            "enableRollOverlay": {
+                "name": "Enable Roll Overlay",
+                "hint": "Show fullscreen overlay during dice rolls"
+            }
+        },
+
+        "hud": {
+            "noPools": "No tension pools",
+            "addDie": "Add Die",
+            "removeDie": "Remove Die",
+            "rollPool": "Roll Pool",
+            "openConfig": "Open Control Panel",
+            "createPool": "Create Pool"
+        },
+
+        "controlPanel": {
+            "title": "Tension Pool Control",
+            "subtitle": "Build suspense with every die added",
+            "createNew": "Create New Pool",
+            "poolName": "Pool Name",
+            "diceType": "Dice Type",
+            "maxDice": "Max Dice",
+            "color": "Color",
+            "createPool": "Create Pool",
+            "rollAll": "Roll All Pools",
+            "clearAll": "Clear All Pools",
+            "noPools": "No tension pools yet. Create one to get started!",
+            "deleteConfirmTitle": "Delete Pool",
+            "deleteConfirmContent": "Are you sure you want to delete \"{name}\"?",
+            "clearAllTitle": "Clear All Pools",
+            "clearAllContent": "Are you sure you want to clear all dice from all pools?",
+            "visibleToPlayers": "Visible to Players",
+            "save": "Save Changes",
+            "customSounds": "Custom Sounds",
+            "customSoundsHint": "Override global sounds with pool-specific audio files. Leave empty to use default sounds.",
+            "addSound": "Add Die Sound",
+            "removeSound": "Remove Die Sound",
+            "rollSound": "Roll Sound",
+            "complicationSound": "Complication Sound",
+            "useDefault": "Use default sound",
+            "hiddenFromPlayers": "Hidden from players"
+        },
+
+        "overlay": {
+            "tensionRises": "Tension Rises",
+            "tensionFades": "Tension Fades",
+            "complication": "COMPLICATION!",
+            "complicationSubtext": "Something has gone wrong...",
+            "safe": "Safe... for now",
+            "total": "Total",
+            "complications": "complications",
+            "rolledBy": "Rolled by {name}",
+            "clickToClose": "Click anywhere to close"
+        },
+
+        "chat": {
+            "complication": "COMPLICATION!",
+            "safe": "Safe",
+            "ones": "ones"
+        },
+
+        "notifications": {
+            "poolFull": "This pool is already at maximum capacity!",
+            "poolEmpty": "This pool has no dice to roll!"
+        },
+
+        "errors": {
+            "gmOnly": "Only the GM can modify tension pools"
+        },
+
+        "controlButton": "Tension Pool"
+    }
+}

@@ -1,0 +1,74 @@
+{{!-- Tension Pool HUD - Compact display with pips --}}
+<div class="tension-hud-container">
+    {{#if hasPools}}
+        {{#each pools}}
+            <div class="tension-pool-card {{#if isActive}}active{{/if}}"
+                 data-pool-id="{{id}}"
+                 data-action="select-pool"
+                 style="--pool-color: {{color}}">
+
+                {{!-- Pool Name --}}
+                <span class="tension-pool-name">{{name}}</span>
+
+                {{!-- Dice Pips - filled glow, empty dim --}}
+                <div class="tension-dice-pips">
+                    {{#each diceIcons}}
+                        <div class="tension-pip filled" style="--pip-index: {{index}}; --pool-color: {{color}}"></div>
+                    {{/each}}
+                    {{#each emptySlots}}
+                        <div class="tension-pip empty" style="--pip-index: {{index}}"></div>
+                    {{/each}}
+                </div>
+
+                {{!-- GM Controls only --}}
+                {{#if ../isGM}}
+                    <div class="tension-pool-controls">
+                        <button class="tension-control-btn remove"
+                                data-action="remove-die"
+                                data-tooltip="{{localize 'TENSION_POOL.hud.removeDie'}}"
+                                {{#unless currentDice}}disabled{{/unless}}>
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button class="tension-control-btn add"
+                                data-action="add-die"
+                                data-tooltip="{{localize 'TENSION_POOL.hud.addDie'}}"
+                                {{#if (eq currentDice maxDice)}}disabled{{/if}}>
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="tension-control-btn roll"
+                                data-action="roll-pool"
+                                data-tooltip="{{localize 'TENSION_POOL.hud.rollPool'}}"
+                                {{#unless currentDice}}disabled{{/unless}}>
+                            <i class="fas fa-dice"></i>
+                        </button>
+                    </div>
+                {{/if}}
+            </div>
+        {{/each}}
+    {{else}}
+        {{!-- Empty state --}}
+        <div class="tension-empty-state">
+            <i class="fas fa-dice-d6"></i>
+            <span>{{localize 'TENSION_POOL.hud.noPools'}}</span>
+        </div>
+    {{/if}}
+
+    {{!-- GM Config Button --}}
+    {{#if isGM}}
+        <div class="tension-hud-actions">
+            {{#unless hasPools}}
+                <button class="tension-action-btn create"
+                        data-action="create-pool"
+                        data-tooltip="{{localize 'TENSION_POOL.hud.createPool'}}">
+                    <i class="fas fa-plus"></i>
+                    <span>{{localize 'TENSION_POOL.hud.createPool'}}</span>
+                </button>
+            {{/unless}}
+            <button class="tension-action-btn config"
+                    data-action="open-config"
+                    data-tooltip="{{localize 'TENSION_POOL.hud.openConfig'}}">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    {{/if}}
+</div>
